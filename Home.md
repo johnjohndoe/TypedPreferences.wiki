@@ -1,1 +1,1 @@
-Welcome to the TypedPreferences wiki!
+Take a look at the [extensions](https://github.com/johnjohndoe/TypedPreferences/wiki/Extensions).
