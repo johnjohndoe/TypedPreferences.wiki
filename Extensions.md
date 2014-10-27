@@ -1,0 +1,107 @@
+# TypedPreferences Extensions
+
+Here are some more common wrappers such as for the `LatLng` and `CameraPosition` classes.
+
+## LatLngPreference
+
+```java
+import android.content.SharedPreferences;
+import com.google.android.gms.maps.model.LatLng;
+import info.metadude.android.typedpreferences.DoublePreference;
+
+public class LatLngPreference {
+
+    protected final SharedPreferences mSharedPreferences;
+    protected final DoublePreference mLatitudePreference;
+    protected final DoublePreference mLongitudePreference;
+
+    public LatLngPreference(final SharedPreferences sharedPreferences, final String key) {
+        mSharedPreferences = sharedPreferences;
+        String keyLatitude = key + ".LATITUDE";
+        String keyLongitude = key + ".LONGITUDE";
+        mLatitudePreference = new DoublePreference(mSharedPreferences, keyLatitude);
+        mLongitudePreference = new DoublePreference(mSharedPreferences, keyLongitude);
+    }
+
+    public LatLng get() {
+        double latitude = mLatitudePreference.get();
+        double longitude = mLongitudePreference.get();
+        return new LatLng(latitude, longitude);
+    }
+
+    public boolean isSet() {
+        return mLatitudePreference.isSet() && mLongitudePreference.isSet();
+    }
+
+    public void set(final LatLng latLng) {
+        mLatitudePreference.set(latLng.latitude);
+        mLongitudePreference.set(latLng.longitude);
+    }
+
+    public void delete() {
+        mLatitudePreference.delete();
+        mLongitudePreference.delete();
+    }
+
+}
+```
+
+## CameraPositionPreference
+
+```java
+import android.content.SharedPreferences;
+import com.google.android.gms.maps.model.CameraPosition;
+import com.google.android.gms.maps.model.LatLng;
+import info.metadude.android.typedpreferences.FloatPreference;
+import com.example.android.LatLngPreference;
+
+public class CameraPositionPreference {
+
+    protected final SharedPreferences mSharedPreferences;
+    protected final FloatPreference mZoomPreference;
+    protected final LatLngPreference mTargetPreference;
+    protected final FloatPreference mTiltPreference;
+    protected final FloatPreference mBearingPreference;
+
+    public CameraPositionPreference(final SharedPreferences sharedPreferences, final String key) {
+        mSharedPreferences = sharedPreferences;
+        String keyZoom = key + ".ZOOM";
+        String keyTilt = key + ".TILT";
+        String keyBearing = key + ".BEARING";
+        mTargetPreference = new LatLngPreference(mSharedPreferences, key);
+        mZoomPreference = new FloatPreference(mSharedPreferences, keyZoom);
+        mTiltPreference = new FloatPreference(mSharedPreferences, keyTilt);
+        mBearingPreference = new FloatPreference(mSharedPreferences, keyBearing);
+    }
+
+    public CameraPosition get() {
+        LatLng target = mTargetPreference.get();
+        float zoom = mZoomPreference.get();
+        float tilt = mTiltPreference.get();
+        float bearing = mBearingPreference.get();
+        return new CameraPosition(target, zoom, tilt, bearing);
+    }
+
+    public boolean isSet() {
+        return mTargetPreference.isSet() &&
+                mZoomPreference.isSet() &&
+                mTiltPreference.isSet() &&
+                mBearingPreference.isSet();
+    }
+
+    public void set(final CameraPosition cameraPosition) {
+        mTargetPreference.set(cameraPosition.target);
+        mZoomPreference.set(cameraPosition.zoom);
+        mTiltPreference.set(cameraPosition.tilt);
+        mBearingPreference.set(cameraPosition.bearing);
+    }
+
+    public void delete() {
+        mTargetPreference.delete();
+        mZoomPreference.delete();
+        mTiltPreference.delete();
+        mBearingPreference.delete();
+    }
+
+}
+```
