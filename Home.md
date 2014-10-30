@@ -1,1 +1,1 @@
-Take a look at the [extensions](https://github.com/johnjohndoe/TypedPreferences/wiki/Extensions).
+Take a look at the [TypedPreferences-Commons](https://github.com/johnjohndoe/TypedPreferences/wiki/TypedPreferences-Commons).
