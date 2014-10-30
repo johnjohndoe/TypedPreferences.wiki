@@ -1,6 +1,6 @@
-# TypedPreferences Extensions
+# TypedPreferences Commons
 
-Here are some more common wrappers such as for the `LatLng` and `CameraPosition` classes.
+Here are some common wrappers such as for the `LatLng` and `CameraPosition` classes.
 
 ## LatLngPreference
 
