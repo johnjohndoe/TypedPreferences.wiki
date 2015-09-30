@@ -1,6 +1,6 @@
 # TypedPreferences Commons
 
-Here are some common wrappers such as for the `LatLng` and `CameraPosition` classes.
+Here are some common wrappers such as for the `LatLng`, `CameraPosition` and `DateTime` (from [Joda-Time][joda-time]) classes.
 
 ## LatLngPreference
 
@@ -105,3 +105,42 @@ public class CameraPositionPreference {
 
 }
 ```
+
+## DateTimePreference
+
+``` java
+import android.content.SharedPreferences;
+import org.joda.time.DateTime;
+import info.metadude.android.typedpreferences.LongPreference;
+
+public class DateTimePreference {
+
+    protected final SharedPreferences mSharedPreferences;
+    protected final LongPreference mDateTimePreference;
+
+    public DateTimePreference(final SharedPreferences sharedPreferences, final String key) {
+        mSharedPreferences = sharedPreferences;
+        mDateTimePreference = new LongPreference(sharedPreferences, key);
+    }
+
+    public DateTime get() {
+        long dateTimeInMillis = mDateTimePreference.get();
+        return new DateTime(dateTimeInMillis);
+    }
+
+    public boolean isSet() {
+        return mDateTimePreference.isSet();
+    }
+
+    public void set(final DateTime dateTime) {
+        mDateTimePreference.set(dateTime.getMillis());
+    }
+    
+    public void delete() {
+        mDateTimePreference.delete();
+    }
+
+}
+```
+
+[joda-time]: http://www.joda.org/joda-time/
