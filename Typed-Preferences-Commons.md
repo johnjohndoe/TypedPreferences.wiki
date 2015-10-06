@@ -1,4 +1,4 @@
-# TypedPreferences Commons
+# Typed Preferences Commons
 
 Here are some common wrappers such as for the `GeoPoint`, `LatLng`, `CameraPosition` and `DateTime` (from [Joda-Time][joda-time]) classes.
 
